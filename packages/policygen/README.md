@@ -30,11 +30,11 @@ npx policygen init
 
 The `init` wizard walks you through policy-related questions. Pass `--default` to emit a blank config file instead.
 
-The config file uses a [JSON schema](https://policygen.xyz/schemas/0.7/schema.json) for editor autocompletion:
+The config file uses a [JSON schema](https://policygen.xyz/schemas/0.8/schema.json) for editor autocompletion:
 
 ```json
 {
-  "$schema": "https://policygen.xyz/schemas/0.7/schema.json",
+  "$schema": "https://policygen.xyz/schemas/0.8/schema.json",
   "output": {
     "fileType": "html",
     "cssFramework": "classes",

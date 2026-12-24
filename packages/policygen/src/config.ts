@@ -216,6 +216,20 @@ export type EntityConfig = {
 };
 
 /**
+ * A section of your own, for something only your service does.
+ */
+export type CustomSection = {
+  /** The section's anchor, e.g. "section-google-data" */
+  id: string;
+  /** Its heading, also listed in the page's contents */
+  title: string;
+  /** The id of the section it follows, e.g. "section-ai-usage" */
+  after: string;
+  /** Paragraphs, as HTML, or bulleted lists of them */
+  content: (string | { list: string[] })[];
+};
+
+/**
  * Privacy policy configuration.
  */
 export type PrivacyConfig = {
@@ -353,6 +367,9 @@ export type PrivacyConfig = {
    * Used in COPPA compliance section.
    */
   childrenMinAge?: number;
+
+  /** Sections of your own, added after the generated ones they name */
+  sections?: CustomSection[];
 };
 
 /**
@@ -455,6 +472,9 @@ export type TermsConfig = {
    * Used in tax liability section.
    */
   taxJurisdiction?: string;
+
+  /** Sections of your own, added after the generated ones they name */
+  sections?: CustomSection[];
 };
 
 /**
@@ -501,6 +521,13 @@ export type OutputConfig = {
   locales: Locale[];
 
   /**
+   * CSS classes that replace the framework's, by name: container, section,
+   * heading, subheading, tertiary, updated, paragraph, bold, list, ol_class,
+   * ul_class, listItem, link, footer.
+   */
+  classes?: { [name: string]: string };
+
+  /**
    * Astro layout configuration (only used when fileType is "astro").
    * If not provided, generates a standalone HTML page.
    */
@@ -520,6 +547,14 @@ export type PolicygenConfig = {
   entity: EntityConfig;
   privacy?: PrivacyConfig;
   terms?: TermsConfig;
+
+  /**
+   * Your own wording for stock text, by its key in the locale file, e.g.
+   * "privacy_policy.web_tracking.text". The value is HTML and can use the
+   * stock text's variables. An empty string drops the text. A list makes one
+   * paragraph each, and "{{stock}}" stands for the original.
+   */
+  overrides?: { [key: string]: string | string[] };
 };
 
 export const defaultEntityConfig: EntityConfig = {

@@ -4,6 +4,14 @@ import ejs from "ejs";
 import i18next, { type TFunction } from "i18next";
 import type { FileType, Locale, PolicygenConfig } from "../config";
 import en from "../locales/en";
+import {
+  addSections,
+  embed,
+  keepDate,
+  overrideText,
+  removeOmitted,
+  renderText,
+} from "./customize";
 
 /**
  * Renders an EJS template and writes the output to a file.
@@ -24,7 +32,10 @@ export async function renderTemplate(
     const t = await getI18n();
 
     // Get the CSS styles based on the framework
-    const css = getCssStyles(config.output.cssFramework);
+    const css = {
+      ...getCssStyles(config.output.cssFramework),
+      ...config.output.classes,
+    };
 
     // For each locale, render the template
     const locales = config.output.locales;
@@ -33,7 +44,14 @@ export async function renderTemplate(
       i18next.changeLanguage(locale);
 
       const outputPath = getOutputPath(config, locale, policyType);
-      await renderTemplateToFile(template, outputPath, css, t, config);
+      await renderTemplateToFile(
+        template,
+        outputPath,
+        css,
+        t,
+        config,
+        policyType,
+      );
       console.log(`✅ Successfully rendered template to ${outputPath}`);
     }
   } catch (error) {
@@ -55,6 +73,7 @@ export function getCssStyles(cssFramework: string): Record<string, string> {
         heading: "text-2xl font-bold mb-4",
         subheading: "text-xl font-semibold mb-2",
         tertiary: "text-lg font-semibold mb-2",
+        updated: "text-lg font-semibold mb-2",
         paragraph: "text-base mb-4",
         bold: "font-bold",
         list: "list-disc pl-5 mb-4",
@@ -71,6 +90,7 @@ export function getCssStyles(cssFramework: string): Record<string, string> {
         heading: "text-primary text-2xl font-bold mb-4",
         subheading: "text-secondary text-xl font-semibold mb-2",
         tertiary: "text-accent text-lg font-semibold mb-2",
+        updated: "text-accent text-lg font-semibold mb-2",
         paragraph: "text-base mb-4",
         bold: "font-bold",
         list: "list-disc pl-5 mb-4",
@@ -87,6 +107,7 @@ export function getCssStyles(cssFramework: string): Record<string, string> {
         heading: "heading",
         subheading: "subheading",
         tertiary: "tertiary",
+        updated: "tertiary",
         paragraph: "paragraph",
         bold: "bold",
         list: "list",
@@ -174,6 +195,7 @@ async function renderTemplateToFile(
   css: Record<string, string>,
   t: TFunction,
   config: PolicygenConfig,
+  policyType: "privacy" | "terms",
 ): Promise<void> {
   const formatDate = (date: Date) => {
     return new Intl.DateTimeFormat("en-US", {
@@ -183,15 +205,35 @@ async function renderTemplateToFile(
     }).format(date);
   };
 
-  const rendered = await ejs.render(template, {
-    css,
-    t,
-    config,
-    updated: formatDate(new Date()),
-  });
+  const translate = overrideText(t, config.overrides ?? {}, css.paragraph);
+  const render = (updated: string) => {
+    const rendered = ejs.render(
+      template,
+      { css, t: translate, config, updated },
+      { escape: renderText },
+    );
+    return addSections(
+      removeOmitted(rendered),
+      config[policyType]?.sections ?? [],
+      css,
+    );
+  };
+
+  const existing = fs.existsSync(outputPath)
+    ? fs.readFileSync(outputPath, "utf-8")
+    : "";
+  const lastUpdated = t(
+    policyType === "privacy"
+      ? "privacy_policy.last_updated"
+      : "tos.last_updated",
+    { updated: "\0" },
+  );
+  const output =
+    keepDate(existing, lastUpdated, (date) => embed(existing, render(date))) ??
+    embed(existing, render(formatDate(new Date())));
 
   // Ensure the output directory exists
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   // Write the rendered output to the specified file
-  fs.writeFileSync(outputPath, rendered, "utf-8");
+  fs.writeFileSync(outputPath, output, "utf-8");
 }

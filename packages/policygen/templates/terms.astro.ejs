@@ -25,7 +25,7 @@ import Shell from "<%- config.output.astroShell.path %>";
 
 <div id="policygen-tos" class="<%= css.container %>">
   <h1 class="<%= css.heading %>"><%= t('tos.title') %></h1>
-  <h3 class="<%= css.subheading %>"><%= t('tos.last_updated', { updated: updated }) %></h3>
+  <p class="<%= css.updated %>"><%= t('tos.last_updated', { updated: updated }) %></p>
 
   <!-- Introduction -->
   <section class="<%= css.section %>">

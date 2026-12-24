@@ -504,7 +504,7 @@ export default {
         overview:
           "When you create an account with us, you must provide us information that is accurate, complete, and current at all times. Failure to do so constitutes a breach of this agreement which may result in immediate termination of your account on our service.",
         security:
-          "You may not access the service through automated means, whether via bot or script unless through an officialy provided API. You are responsibile for using a secure password and maintaining the security of your account. You must notify us immediately upon becoming aware of any unauthorized access or breach of security of your account.",
+          "You may not access the service through automated means, whether via bot or script unless through an officially provided API. You are responsible for using a secure password and maintaining the security of your account. You must notify us immediately upon becoming aware of any unauthorized access or breach of security of your account.",
         info: "You may not create a profile or username that is offensive, promotes hate or violence, is otherwise objectionable, impersonates someone else, is illegal, or infringes on someone's intellectual property rights.",
       },
       user_content: {
@@ -541,7 +541,7 @@ export default {
       },
       prohibited_use: {
         overview:
-          "You may not use the service for any purpose outside of the the core service proposition. You may not use the service for any commercial activity that is not explicitly endorsed by us.",
+          "You may not use the service for any purpose outside of the core service proposition. You may not use the service for any commercial activity that is not explicitly endorsed by us.",
         crawling:
           "You may not use the service to crawl, scrape, or otherwise index information or user profile information or contact details from the service.",
         illegal:

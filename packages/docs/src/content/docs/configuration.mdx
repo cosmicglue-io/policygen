@@ -6,7 +6,7 @@ The configuration file has four main sections:
 
 ```json
 {
-  "$schema": "https://policygen.xyz/schemas/0.7/schema.json",
+  "$schema": "https://policygen.xyz/schemas/0.8/schema.json",
   "output": { /* Output configuration */ },
   "entity": { /* Your organization details */ },
   "privacy": { /* Privacy policy options */ },
@@ -301,6 +301,73 @@ All options for customizing your terms of service.
 |--------|------|---------|-------------|
 | `taxLiability` | `boolean` | `false` | Include tax disclaimer. Clarifies users are responsible for applicable taxes |
 | `taxJurisdiction` | `string` | - | Primary tax jurisdiction |
+
+## Your Own Wording (v0.8+)
+
+PolicyGen's stock text covers most services. When a sentence doesn't fit yours, replace it in the config rather than editing the generated page.
+
+### Overrides
+
+`overrides` sits at the top level of the config. Each key names a text in the [locale file](https://github.com/cosmicglue-io/policygen/blob/main/packages/policygen/src/locales/en.ts), and the value is HTML.
+
+```json
+{
+  "overrides": {
+    "privacy_policy.web_tracking.text": "We set one cookie, to keep you signed in.",
+    "privacy_policy.web_tracking.web_beacons": "",
+    "privacy_policy.data_retention.duration_default": [
+      "{{stock}}",
+      "You can delete your account in its settings."
+    ]
+  }
+}
+```
+
+- An empty string drops the text and its paragraph or list item.
+- A list makes one paragraph each.
+- `{{stock}}` is the original text, and the original's own variables work too.
+- A key that doesn't exist is an error, so a renamed text can't silently lose your wording.
+
+### Sections
+
+`privacy.sections` and `terms.sections` add sections of your own. Each goes after the generated section named by `after`, and is listed in the page's contents.
+
+```json
+{
+  "privacy": {
+    "sections": [
+      {
+        "id": "section-google-data",
+        "title": "Google user data",
+        "after": "section-ai-usage",
+        "content": [
+          "We read your calendar only when you connect it.",
+          { "list": ["Your free and busy times", "Events on the calendars you choose"] }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Class Names
+
+`output.classes` replaces single classes of the chosen `cssFramework`: `container`, `section`, `heading`, `subheading`, `tertiary`, `updated`, `paragraph`, `bold`, `list`, `ol_class`, `ul_class`, `listItem`, `link` and `footer`.
+
+### Inside a Page of Your Own
+
+If the output file already contains these two comments, PolicyGen writes between them and leaves the rest of the page alone:
+
+```html
+<!-- policygen:start -->
+<!-- policygen:end -->
+```
+
+The "Last updated" date changes only when something else on the page does.
+
+## Migration Guide: v0.7 to v0.8
+
+Existing configs work unchanged. Point `$schema` at `https://policygen.xyz/schemas/0.8/schema.json`. The "Last updated" line is now a paragraph instead of a heading.
 
 ## Migration Guide: v0.6 to v0.7
 
