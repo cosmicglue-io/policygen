@@ -69,7 +69,7 @@ describe("loadConfig", () => {
     fs.writeFileSync(
       path.resolve(testDir, "policygen.json"),
       JSON.stringify({
-        $schema: "https://policygen.xyz/schemas/0.7/schema.json",
+        $schema: "https://policygen.xyz/schemas/0.8/schema.json",
         output: defaultOutputConfig,
         entity: defaultEntityConfig,
         terms,

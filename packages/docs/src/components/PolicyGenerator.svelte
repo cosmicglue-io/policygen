@@ -110,7 +110,7 @@
 
   function buildConfig() {
     const config = {
-      $schema: "https://policygen.xyz/schemas/0.7/schema.json",
+      $schema: "https://policygen.xyz/schemas/0.8/schema.json",
       output: {
         fileType,
         cssFramework,

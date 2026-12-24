@@ -1,6 +1,6 @@
 <div id="policygen-privacy-policy" class="<%= css.container %>">
   <h1 class="<%= css.heading %>"><%= t('privacy_policy.title') %></h1>
-  <h3 class="<%= css.tertiary %>"><%= t('privacy_policy.last_updated', { updated: updated }) %></h3>
+  <p class="<%= css.updated %>"><%= t('privacy_policy.last_updated', { updated: updated }) %></p>
   
   <!-- Privacy notice -->
   <section class="<%= css.section %>">
@@ -61,19 +61,19 @@
         <%= t('privacy_policy.summary.third_party_sharing_no') %>
       <% } else { %>
         <%= t('privacy_policy.summary.third_party_sharing_yes') %>
-        <a href="#third-party-sharing" class="<%= css.link %>"><%= t('privacy_policy.summary.third_party_sharing_link') %></a>
+        <a href="#section-third-party-sharing" class="<%= css.link %>"><%= t('privacy_policy.summary.third_party_sharing_link') %></a>
       <% } %>
     </p>
     <p class="<%= css.paragraph %>">
       <span class="<%= css.bold %>"><%= t('privacy_policy.summary.process_information_question') %></span>
       <%= t('privacy_policy.summary.process_information') %>
-      <a href="#processing" class="<%= css.link %>"><%= t('privacy_policy.summary.process_information_link') %></a>
+      <a href="#section-use" class="<%= css.link %>"><%= t('privacy_policy.summary.process_information_link') %></a>
     </p>
     <% if (config.privacy.securityMeasures) { %>
       <p class="<%= css.paragraph %>">
         <span class="<%= css.bold %>"><%= t('privacy_policy.summary.security_measures_question') %></span>
         <%= t('privacy_policy.summary.security_measures') %>
-        <a href="#security" class="<%= css.link %>"><%= t('privacy_policy.summary.security_measures_link') %></a>
+        <a href="#section-security" class="<%= css.link %>"><%= t('privacy_policy.summary.security_measures_link') %></a>
       </p>
     <% } %>
     <p class="<%= css.paragraph %>">
@@ -205,9 +205,6 @@
       <% if (config.privacy.webTracking) { %>
         <p class="<%= css.paragraph %>">
           <%= t('privacy_policy.information_we_collect.derived.cookies') %>
-        </p>
-        <p class="<%= css.paragraph %>">
-          <%= t('privacy_policy.information_we_collect.derived.web_tracking') %>
         </p>
       <% } %>
     <% } %>
